@@ -130,6 +130,17 @@ func TestSplitn(t *testing.T) {
 	}
 }
 
+func TestSplitDictionaryFunctions(t *testing.T) {
+	for _, function := range []string{`split "$"`, `splitn "$" 2`} {
+		t.Run(function, func(t *testing.T) {
+			tpl := `{{$v := "foo$bar$baz" | ` + function + `}}{{hasKey $v "_0"}}|{{hasKey $v "_3"}}|{{get $v "_0"}}|{{get $v "_3"}}|{{get (pick $v "_0") "_0"}}|{{hasKey (omit $v "_0") "_0"}}`
+			if err := runt(tpl, "true|false|foo||foo|false"); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+}
+
 func TestToString(t *testing.T) {
 	tests := []interface{}{
 		1,

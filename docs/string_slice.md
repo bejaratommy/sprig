@@ -44,7 +44,8 @@ The above produces a map with index keys. `{_0: foo, _1: bar, _2: baz}`
 $a._0
 ```
 
-The above produces `foo`
+The above produces `foo`. The resulting dictionary can also be used with
+dictionary functions such as `get`, `hasKey`, `pick`, and `omit`.
 
 ## splitn
 
@@ -61,7 +62,8 @@ The above produces a map with index keys. `{_0: foo, _1: bar$baz}`
 $a._0
 ```
 
-The above produces `foo`
+The above produces `foo`. The resulting dictionary can also be used with
+dictionary functions such as `get`, `hasKey`, `pick`, and `omit`.
 
 ## sortAlpha
 
